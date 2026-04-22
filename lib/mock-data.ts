@@ -11,8 +11,7 @@ export const mockCitizens: Citizen[] = [
     entitlements: {
       rice: 20,
       wheat: 15,
-      sugar: 2,
-      kerosene: 3,
+      ragi: 10,
     },
   },
   {
@@ -25,8 +24,7 @@ export const mockCitizens: Citizen[] = [
     entitlements: {
       rice: 35,
       wheat: 20,
-      sugar: 3,
-      kerosene: 5,
+      ragi: 15,
     },
   },
   {
@@ -39,8 +37,7 @@ export const mockCitizens: Citizen[] = [
     entitlements: {
       rice: 15,
       wheat: 10,
-      sugar: 1.5,
-      kerosene: 2,
+      ragi: 8,
     },
   },
   {
@@ -53,8 +50,7 @@ export const mockCitizens: Citizen[] = [
     entitlements: {
       rice: 25,
       wheat: 18,
-      sugar: 2.5,
-      kerosene: 4,
+      ragi: 12,
     },
   },
 ];
@@ -105,7 +101,6 @@ function generateAvailableDates(): AvailableDate[] {
     const date = new Date(today);
     date.setDate(today.getDate() + i);
 
-    // Skip Sundays
     if (date.getDay() === 0) continue;
 
     const dateStr = date.toISOString().split("T")[0];
@@ -144,38 +139,35 @@ export const mockBookings: Booking[] = [
   },
 ];
 
-// Helper functions to simulate database operations
 export function findCitizenByRationCard(rationCardNumber: string): Citizen | undefined {
   return mockCitizens.find(
     (c) => c.rationCardNumber.toUpperCase() === rationCardNumber.toUpperCase()
   );
 }
 
-// Demo mode: Generate a sample citizen for any valid ration card number
 export function generateDemoCitizen(rationCardNumber: string): Citizen {
   const categories: Citizen["category"][] = ["BPL", "APL", "AAY"];
-  const familyMembers = Math.floor(Math.random() * 5) + 2; // 2-6 members
+  const familyMembers = Math.floor(Math.random() * 5) + 2;
   const category = categories[Math.floor(Math.random() * categories.length)];
-  
-  // Generate entitlements based on category and family size
+
   const baseEntitlements = {
-    AAY: { rice: 35, wheat: 20, sugar: 3, kerosene: 5 },
-    BPL: { rice: 5, wheat: 4, sugar: 0.5, kerosene: 0.75 },
-    APL: { rice: 3, wheat: 2, sugar: 0.3, kerosene: 0.5 },
+    AAY: { rice: 35, wheat: 20, ragi: 15 },
+    BPL: { rice: 5, wheat: 4, ragi: 3 },
+    APL: { rice: 3, wheat: 2, ragi: 2 },
   };
-  
+
   const base = baseEntitlements[category];
   const multiplier = category === "AAY" ? 1 : familyMembers;
-  
+
   const firstNames = ["Arun", "Priya", "Suresh", "Kavitha", "Raj", "Meena", "Venkat", "Lakshmi", "Kiran", "Anitha"];
   const lastNames = ["Kumar", "Reddy", "Sharma", "Devi", "Naidu", "Rao", "Singh", "Patel", "Gowda", "Swamy"];
   const areas = ["Jayanagar", "Koramangala", "Indiranagar", "BTM Layout", "HSR Layout", "Whitefield", "Electronic City"];
-  
+
   const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
   const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
   const area = areas[Math.floor(Math.random() * areas.length)];
   const shopId = mockFairPriceShops[Math.floor(Math.random() * mockFairPriceShops.length)].id;
-  
+
   return {
     rationCardNumber: rationCardNumber.toUpperCase(),
     name: `${firstName} ${lastName}`,
@@ -186,8 +178,7 @@ export function generateDemoCitizen(rationCardNumber: string): Citizen {
     entitlements: {
       rice: Math.round(base.rice * multiplier * 10) / 10,
       wheat: Math.round(base.wheat * multiplier * 10) / 10,
-      sugar: Math.round(base.sugar * multiplier * 10) / 10,
-      kerosene: Math.round(base.kerosene * multiplier * 10) / 10,
+      ragi: Math.round(base.ragi * multiplier * 10) / 10,
     },
   };
 }
@@ -229,15 +220,18 @@ export function createBooking(
     status: "confirmed",
     createdAt: new Date().toISOString(),
   };
+
   mockBookings.push(newBooking);
   return newBooking;
 }
 
 export function cancelBooking(bookingId: string): boolean {
   const booking = mockBookings.find((b) => b.id === bookingId);
+
   if (booking) {
     booking.status = "cancelled";
     return true;
   }
+
   return false;
 }

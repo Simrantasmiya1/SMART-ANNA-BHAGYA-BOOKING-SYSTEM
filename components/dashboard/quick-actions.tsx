@@ -37,21 +37,21 @@ export function QuickActions({ hasBooking }: QuickActionsProps) {
       title: "Booking History",
       description: "Past Records",
       icon: History,
-      href: "/my-booking",
+      href: "/booking-history",
       variant: "outline" as const,
     },
     {
       title: "Entitlements",
       description: "Monthly Items",
       icon: FileText,
-      href: "/dashboard",
+      href: "/entitlements",
       variant: "outline" as const,
     },
     {
       title: "Help & Support",
       description: "FAQs & Contact",
       icon: HelpCircle,
-      href: "/dashboard",
+      href: "/help-support",
       variant: "outline" as const,
     },
   ];
@@ -112,14 +112,13 @@ export function QuickActions({ hasBooking }: QuickActionsProps) {
           ))}
         </div>
 
-        {/* Last Full Width Button */}
         <div className="mt-4">
           <Button
             variant="outline"
             className="w-full h-20 rounded-2xl flex items-center justify-start gap-4 px-4"
             asChild
           >
-            <Link href={actions[4].href}>
+            <Link href="/help-support">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
                 <HelpCircle className="h-5 w-5 text-primary" />
               </div>
