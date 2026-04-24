@@ -7,12 +7,13 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      
+
       <main className="flex-1">
         {/* Hero Section */}
         <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 via-background to-background py-12 md:py-20">
           <div className="container px-4 md:px-6">
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
+              
               {/* Left Content */}
               <div className="flex flex-col justify-center space-y-6 text-center lg:text-left">
                 <div className="space-y-4">
@@ -20,17 +21,20 @@ export default function HomePage() {
                     <span className="mr-2 h-2 w-2 rounded-full bg-success animate-pulse" />
                     Government of Karnataka Initiative
                   </div>
+
                   <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl lg:text-6xl text-balance">
                     Book Your Ration
                     <span className="text-primary"> Collection Slot</span>
                   </h1>
+
                   <p className="mx-auto max-w-[600px] text-muted-foreground text-lg lg:mx-0 text-pretty">
-                    Skip the long queues. Book your preferred time slot to collect your monthly ration 
-                    entitlements from your Fair Price Shop through the Smart Anna Bhagya scheme.
+                    Skip the long queues. Book your preferred time slot to collect
+                    your monthly ration entitlements from your Fair Price Shop
+                    through the Smart Anna Bhagya scheme.
                   </p>
                 </div>
 
-                {/* Features Grid */}
+                {/* Features */}
                 <div className="grid grid-cols-2 gap-4 pt-4">
                   <FeatureItem
                     icon={<Calendar className="h-5 w-5" />}
@@ -55,15 +59,37 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Right Content - Login Form */}
-              <div className="flex justify-center lg:justify-end">
+              {/* Right Content */}
+              <div className="flex flex-col gap-4 justify-center lg:justify-end w-full max-w-md mx-auto lg:mx-0">
+                
+                {/* Citizen Login */}
                 <RationCardForm />
+
+                {/* Admin Login Card */}
+                <Card className="border-2 border-primary/20 shadow-sm">
+                  <CardContent className="p-4 text-center space-y-3">
+                    <h3 className="text-lg font-semibold text-foreground">
+                      Admin Portal
+                    </h3>
+
+                    <p className="text-sm text-muted-foreground">
+                      Manage slots, stock, distribution and analytics
+                    </p>
+
+                    <a
+                      href="/admin/login"
+                      className="block w-full rounded-lg bg-primary text-white py-2 font-medium hover:opacity-90 transition"
+                    >
+                      Login as Admin
+                    </a>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
         </section>
 
-        {/* How It Works Section */}
+        {/* How It Works */}
         <section className="py-12 md:py-16 bg-muted/30">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-10">
@@ -100,7 +126,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Entitlements Info */}
+        {/* Entitlements */}
         <section className="py-12 md:py-16">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-10">
@@ -116,19 +142,19 @@ export default function HomePage() {
               <CategoryCard
                 category="AAY"
                 fullName="Antyodaya Anna Yojana"
-                items={["35 kg Rice", "20 kg Wheat", "3 kg Sugar", "5L Kerosene"]}
+                items={["35 kg Rice", "20 kg Wheat", "5 kg Ragi"]}
                 color="bg-secondary/20 border-secondary/50"
               />
               <CategoryCard
                 category="BPL"
                 fullName="Below Poverty Line"
-                items={["20 kg Rice", "15 kg Wheat", "2 kg Sugar", "3L Kerosene"]}
+                items={["20 kg Rice", "15 kg Wheat", "3 kg Ragi"]}
                 color="bg-primary/10 border-primary/30"
               />
               <CategoryCard
                 category="APL"
                 fullName="Above Poverty Line"
-                items={["15 kg Rice", "10 kg Wheat", "1.5 kg Sugar", "2L Kerosene"]}
+                items={["15 kg Rice", "10 kg Wheat", "2 kg Ragi"]}
                 color="bg-muted border-border"
               />
             </div>
@@ -139,12 +165,8 @@ export default function HomePage() {
       {/* Footer */}
       <footer className="border-t bg-card py-6">
         <div className="container px-4 md:px-6 text-center text-sm text-muted-foreground">
-          <p>
-            Smart Anna Bhagya Scheme - Government of Karnataka
-          </p>
-          <p className="mt-1">
-            Department of Food and Civil Supplies
-          </p>
+          <p>Smart Anna Bhagya Scheme - Government of Karnataka</p>
+          <p className="mt-1">Department of Food and Civil Supplies</p>
         </div>
       </footer>
     </div>
@@ -218,6 +240,7 @@ function CategoryCard({
           </span>
           <p className="text-xs text-muted-foreground mt-2">{fullName}</p>
         </div>
+
         <ul className="space-y-2">
           {items.map((item, index) => (
             <li key={index} className="flex items-center gap-2 text-sm">
